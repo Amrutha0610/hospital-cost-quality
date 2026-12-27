@@ -8,6 +8,8 @@ without better readmission results?
 > them (9%) were paid at least 10% more than state peers and had more readmissions than
 > expected, about what chance alone would give (251).
 
+![Scatter chart of 1,803 hospitals. The dots form a flat cloud: higher payments do not go with fewer readmissions.](powerbi/cost-vs-quality.png)
+
 The [Power BI report](powerbi/Hospital_Cost_vs_Quality.pbix) has four pages: an overview, cost
 variation, cost vs. quality, and a detail page for each hospital. Download it and open it in the
 free Power BI Desktop. It includes the 2024 data, so it needs no database.
