@@ -1,0 +1,22 @@
+name: hospital_cost_quality
+version: "1.0.0"
+config-version: 2
+profile: hospital_cost_quality
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  # Compare a hospital only where at least this many others in its state
+  # reported the same procedure group.
+  min_peer_hospitals: 3
+  # 1.10 means payments 10% above state peers.
+  high_cost_index: 1.10
+
+models:
+  hospital_cost_quality:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

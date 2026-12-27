@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: cms
+    schema: "{{ env_var('RAW_SCHEMA', 'raw') }}"
+    tables:
+      - name: inpatient
+      - name: hospital_info
+      - name: readmissions
+
+models:
+  - name: stg_inpatient
+    columns:
+      - name: facility_id
+        tests: [not_null]
+      - name: discharges
+        tests: [not_null]
+      - name: avg_total_payment
+        tests: [not_null]
+  - name: stg_hospital_info
+    columns:
+      - name: facility_id
+        tests: [not_null, unique]
+  - name: stg_readmissions
+    columns:
+      - name: facility_id
+        tests: [not_null]
+      - name: measure_id
+        tests: [not_null]

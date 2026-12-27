@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: dim_hospital
+    columns:
+      - name: facility_id
+        tests: [not_null, unique]
+      - name: state
+        tests: [not_null]
+  - name: dim_drg
+    columns:
+      - name: drg_code
+        tests: [not_null, unique]
+  - name: dim_year
+    columns:
+      - name: year
+        tests: [not_null, unique]
+  - name: fact_inpatient_cost
+    columns:
+      - name: cost_key
+        tests: [not_null, unique]
+      - name: facility_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_hospital')
+                field: facility_id
+      - name: drg_code
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_drg')
+                field: drg_code
+  - name: fact_readmission
+    columns:
+      - name: readmission_key
+        tests: [not_null, unique]
+      - name: facility_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_hospital')
+                field: facility_id
+  - name: mart_hospital_year
+    columns:
+      - name: hospital_year_key
+        tests: [not_null, unique]
