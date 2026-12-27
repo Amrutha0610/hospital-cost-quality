@@ -117,12 +117,13 @@ CALCULATE (
    - Values: `dim_hospital[Hospital]`
    - X-axis: Cost Index
    - Y-axis: Excess Readmission Ratio
-   - Size: Total Discharges
+   - Size: leave empty, so the dots stay small and overlap less
 3. In **Filters on this visual**, set Total Discharges to at least `500`.
 4. In **Format**, set the X-axis range to `0.5` to `2` so a few extreme hospitals don't
    squash the rest. Say so in a small note on the page.
 5. In the **Analytics** pane, add an X constant line at `1.1`, a Y constant line at `1`,
-   and a **Trend line**. It should be close to flat.
+   and a **Trend line** if your
+   version offers it. It should be close to flat.
 6. Title it with the finding: `Higher payments did not go with fewer readmissions`.
 7. Add a text box: `Medicare payments include adjustments for local wages, teaching and
    low-income patients. A high index is a reason to look closer, not proof of waste.`
